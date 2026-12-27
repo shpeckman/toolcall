@@ -1,0 +1,25 @@
+name: toolcall
+version: 0.1.0
+
+authors:
+  - shpeckman
+
+description: Tools from any source behind one service, as decoupled Cordis extensions
+
+license: MIT
+
+crystal: ">= 1.23.0-dev"
+
+dependencies:
+  cordis:
+    github: shpeckman/cordis
+    version: ~> 0.8.0
+  json-schema:
+    github: shpeckman/json-schema
+    version: ~> 2.4.2
+  mcp:
+    github: shpeckman/mcp
+    version: ~> 0.1.0
+  utcp:
+    github: shpeckman/utcp
+    version: ~> 0.2.0
