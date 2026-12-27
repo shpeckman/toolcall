@@ -51,3 +51,4 @@ app.dispose # removes all tools and ends the servers
 
 - [Using tools](guides/tools.md): sources, hooks, credentials and errors
 - [Writing an extension](guides/extensions.md)
+- [Development](guides/development.md)
