@@ -2,13 +2,13 @@
 
 Offers tools from any source through one [Cordis](https://github.com/shpeckman/cordis) service. Extensions add tools without knowing each other, and take them away again when they stop.
 
-| Require | Tools from |
-|---|---|
-| `toolcall` | Crystal blocks |
-| `toolcall/mcp` | [MCP](https://github.com/shpeckman/mcp) servers |
-| `toolcall/utcp` | [UTCP](https://github.com/shpeckman/utcp) manuals |
-| `toolcall/openapi` | OpenAPI 2.0, 3.0 and 3.1 specifications |
-| `toolcall/cli` | Bash commands |
+| Require            | Tools from                                        |
+|--------------------|---------------------------------------------------|
+| `toolcall`         | Crystal blocks                                    |
+| `toolcall/mcp`     | [MCP](https://github.com/shpeckman/mcp) servers   |
+| `toolcall/utcp`    | [UTCP](https://github.com/shpeckman/utcp) manuals |
+| `toolcall/openapi` | OpenAPI 2.0, 3.0 and 3.1 specifications           |
+| `toolcall/cli`     | Bash commands                                     |
 
 Only what is required is compiled in.
 
