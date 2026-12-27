@@ -16,6 +16,11 @@ struct AddArgs
   getter b : Int32
 end
 
+class TreeArgs
+  include JSON::Serializable
+  getter children : Array(TreeArgs)
+end
+
 def add(name = "add") : ToolCall::Tool
   ToolCall::Tool.define(name, AddArgs, description: "Adds two numbers") { |args| args.a + args.b }
 end

@@ -5,7 +5,7 @@ Subclass `ToolCall::Tool` for the calls, `ToolCall::Source` for what they share,
 ```crystal
 class QueryTool < ToolCall::Tool
   def initialize(@database : DB::Database)
-    super("db.query", description: "Runs a query", inputs: JSON.parse(QueryArgs.json_schema.to_json))
+    super("db.query", description: "Runs a query", inputs: ToolCall::Tool.schema(QueryArgs))
   end
 
   def call(arguments : Hash(String, JSON::Any)) : JSON::Any

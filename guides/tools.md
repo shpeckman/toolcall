@@ -14,6 +14,9 @@ Tools are named `name.tool`, except that `ToolCall::CLI` adds one tool called `n
 
 `$NAME` is a variable only with `ToolCall::UTCP`, as described in the guides of utcp. Elsewhere values are used as they are.
 
+- Calls to OpenAPI operations that need credentials fail unless `auth` is of the kind they ask for.
+- The tools of a server or manual are read once, when the extension loads. Dispose the extension and create it again to pick up changes.
+
 ## Lifecycle
 
 If the `tools` service exists, creating an extension waits until its tools are loaded. Otherwise it loads in the background once the service appears. When a service it needs goes away, its tools go too, and return with the service.
@@ -47,7 +50,7 @@ ToolCall::Credentials.new(app) { |name| ENV[name]? }
 ToolCall::MCP.new(app, "search", MCP::Server.new(url: "https://example.com/mcp"), credential: "SEARCH_TOKEN")
 ```
 
-The token is looked up for each request, so it can change. The extension waits until the `credentials` service exists.
+The token is looked up for each request, so it can change. The extension waits until the `credentials` service exists. Only `ToolCall::MCP` uses this service so far.
 
 ## Errors
 

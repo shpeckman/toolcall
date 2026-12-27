@@ -12,6 +12,24 @@ describe ToolCall::Tools do
     end
   end
 
+  it "refuses numbers the type cannot hold" do
+    with_app do |app|
+      app.tools.register(add)
+      {"3000000000", "1.0"}.each do |number|
+        expect_raises(ToolCall::InvalidArguments, "add") { app.tools.call("add", JSON.parse(%({"a": #{number}, "b": 1}))) }
+      end
+    end
+  end
+
+  it "takes types that contain themselves" do
+    with_app do |app|
+      app.tools.register(ToolCall::Tool.define("tree", TreeArgs, &.children.size))
+      app.tools.tool?("tree").not_nil!.inputs["type"].should eq("object")
+      app.tools.call("tree", JSON.parse(%({"children": [{"children": []}]}))).should eq(1)
+      expect_raises(ToolCall::InvalidArguments) { app.tools.call("tree", JSON.parse(%({"children": [{}]}))) }
+    end
+  end
+
   it "registers all tools or none" do
     with_app do |app|
       app.tools.register(add)
