@@ -1,3 +1,9 @@
+---
+title: Writing an extension
+description: How to offer tools from another source
+tags: [extensions, extending]
+---
+
 # Writing an extension
 
 Subclass `ToolCall::Tool` for the calls, `ToolCall::Source` for what they share, and pass a block that opens the source to `ToolCall::Extension`:

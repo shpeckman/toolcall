@@ -1,3 +1,9 @@
+---
+title: Using tools
+description: Sources, lifecycle, hooks, credentials and errors
+tags: [tools, hooks]
+---
+
 # Using tools
 
 ## Sources
