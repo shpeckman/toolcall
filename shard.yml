@@ -8,7 +8,7 @@ description: Tools from any source behind one service, as decoupled Cordis exten
 
 license: MIT
 
-crystal: ">= 1.23.0-dev"
+crystal: ">= 1.21.0"
 
 dependencies:
   cordis:

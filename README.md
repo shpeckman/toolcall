@@ -20,6 +20,8 @@ dependencies:
     github: shpeckman/toolcall
 ```
 
+Needs Crystal 1.21.0 or newer.
+
 ## Quick start
 
 ```crystal
